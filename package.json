@@ -1,0 +1,12 @@
+{
+  "name": "encore-event-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch backend/server.js",
+    "start": "node backend/server.js",
+    "test": "node --test",
+    "admin:create": "node backend/create-admin.js"
+  }
+}
