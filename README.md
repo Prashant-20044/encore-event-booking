@@ -71,7 +71,21 @@ The assessment names React and Tailwind as frontend requirements. This workspace
 ## My AI Usage
 
 - **Tool:** ChatGPT Codex.
-- **How I used it:** I supplied the assessment brief, asked for an implementation, and used Codex to draft the API, persistence layer, user interface, tests, setup guide, and project structure. The implementation was adjusted to use built-in Node modules after package installation failed in this environment.
-- **Reflection:** AI helped produce a first working end-to-end version quickly. I reviewed the API rules against the brief and ran the automated tests. I should be able to explain the booking transaction, token verification, inventory updates, cancellation checks, and the frontend request flow.
+- **How I used it:** I provided the assessment brief and asked Codex to help build the application. It helped draft the API, SQLite persistence, authentication, booking rules, frontend, automated tests, and setup documentation. I used the brief's requirements as acceptance criteria while reviewing the implementation: role-protected admin actions, unique event codes, whole-number ticket counts, no booking after an event starts, price snapshots, owner-only cancellation, and returning seats exactly once.
+- **How I adapted the result:** Package installation could not reach `registry.npmjs.org` (`ENOTFOUND`). I kept the app runnable by using Node's built-in HTTP and SQLite modules and browser-native JavaScript/CSS. This was a practical environment workaround, but it means the React/Tailwind requirements are still outstanding.
+- **How I checked it:** I ran the automated API tests against an isolated in-memory database. The tests exercise authentication and roles, search filters, duplicate event codes, invalid ticket counts, inventory limits, booking totals, cancellation ownership, and inventory restoration. I also started the app locally and used the event discovery and booking screens.
+- **My review and learning:** I compared the routes and rules with the supplied brief and checked the end-to-end request flow. I need to be able to explain why booking updates inventory and inserts the booking within one transaction, how the signed bearer token is verified, and why cancellation checks both ownership and the event start time before restoring seats.
 
-The visible user requests used in this session are recorded in [`prompts/original-user-prompts.md`](prompts/original-user-prompts.md). The assessment asks for exact tool-exported chat history; a native export was not available in this environment, so this file is not represented as a complete tool export.
+### Prompting approach
+
+My initial request was brief: I supplied the assessment and asked to build it. The prompts file records the visible user messages from the build and troubleshooting session; it is not a native export of the full AI conversation. I did not use the reconstructed examples below as historical prompts. They show how I would make the next development requests more precise by including constraints and acceptance checks:
+
+> Inspect the existing event-booking code and the assessment requirements. List any unmet requirements and security or data-integrity risks first. Do not change files yet. For each finding, cite the relevant file and propose a minimal fix with a testable acceptance criterion.
+
+> Implement the booking endpoint using the project's existing database layer. Validate that ticket count is a positive integer, reject past events and insufficient inventory, and atomically save the booking price and total while decrementing seats. Add focused tests for success, invalid counts, sold-out events, and rollback behavior. Run the relevant tests and summarize what passed.
+
+> Review the cancellation flow against the rule that only the booking owner can cancel before the event starts, only once, and seats must be returned exactly once. Identify race or transaction issues, then make the smallest safe change and add tests for each rejected case and the successful inventory restoration.
+
+These are **retrospective examples, not verbatim prompts from the session**. They are included as examples of a more structured follow-up workflow, not as evidence that these exact prompts were used. The assessment asks for an exact tool-exported AI history; a native export was not available here, so the prompt record below must not be treated as that export.
+
+The visible user requests used in this session are recorded in [`prompts/original-user-prompts.md`](prompts/original-user-prompts.md).
