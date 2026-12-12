@@ -1,6 +1,6 @@
-# User requests recorded from the build session
+# Visible user messages recorded from the build session
 
-The entries below preserve the visible user-authored request text. Paths to local attachments have been omitted.
+This is a record of visible user-authored messages and attachment descriptions, not a native export of the full AI conversation. Local file paths are omitted. Assessment instructions requesting a complete, unedited AI history are not reproduced as if they were user prompts.
 
 ## 1
 
@@ -10,10 +10,51 @@ Attachment: `Event Ticket Booking System Incubyte Assessment.pdf`
 
 ## 2
 
-The next message supplied the assessment PDF again and contained no additional request text.
+The assessment PDF was attached again; the message contained no additional request text.
 
 ## 3
 
-The next message supplied four screenshots of the assessment pages and contained no additional request text.
+Four screenshots of the assessment pages were attached; the message contained no additional request text.
 
-The assessment requests the complete AI tool history in this directory. This file is only the visible user request record, not a native tool-exported transcript. Add the exact exported session history here before submitting the assessment if a native export becomes available.
+## 4
+
+> where are the files
+
+## 5
+
+> npm start
+
+## 6
+
+> check
+
+## 7
+
+> it shows that the site cant be reaches
+
+## 8
+
+> # This site can’t be reached
+>
+> **127.0.0.1** refused to connect.
+>
+> Try:
+>
+> - Checking the connection
+> - Checking the proxy and the firewall
+>
+> ERR_CONNECTION_REFUSED
+
+## 9
+
+> how to push it in github repo
+
+## 10
+
+> do it
+
+## 11
+
+> Yes, continue
+
+This record captures visible user messages only. It omits assistant messages and tool calls, so it is **not** the complete AI chat history required by the assessment. A native tool export was not available in this environment; do not submit this file as a complete export.
